@@ -1,100 +1,55 @@
 'use strict';
-const scope = new URL(self.registration.scope);
-const root = scope.href;
-const appURL = new URL('index.html', root).href;
-const release = 'v44';
-const prefix = 'python-lab:' + root + ':';
-const shellCache = prefix + 'shell:' + release;
-const runtimeCache = prefix + 'python:0.27.7';
-const markerURL = new URL('__python_lab_python_verified__', root).href;
-const pyRoot = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
-const assetPaths = ['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'];
-const runtimeURLs = assetPaths.map(name => pyRoot + name);
-let downloadPending;
-
-self.addEventListener('install', event => event.waitUntil((async () => {
-  const cache = await caches.open(shellCache);
-  const response = await fetch(appURL, {cache: 'reload'});
-  if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) throw new Error('Не вдалося підготувати підручник.');
-  await cache.put(appURL, response);
-  await cache.add(new URL("life.html", root).href);
-  await self.skipWaiting();
+const base=new URL(self.registration.scope), root=base.href;
+const prefix='python-lab:'+root+':', shellName=prefix+'clean-shell:v2', pyName=prefix+'python:0.27.7';
+const main=new URL('index.html',root).href;
+const shell=['index.html','styles.css','course-data.js','simulations.js','extra-sims.js','coords-sim.js','device-buttons.js','pin-sim.js','app.js','python-worker.js'].map(x=>new URL(x,root).href);
+const cdn='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const files=['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'].map(name=>cdn+name);
+const marker=new URL('__verified_python__',root).href;
+let inflight=null;
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(shellName);
+ await Promise.all(shell.map(async url=>{
+  const res=await fetch(url,{cache:'reload'}); if(!res.ok||(url.endsWith('.js')&&res.headers.get('content-type')?.includes('text/html')))throw new Error('Файл підручника недоступний.');
+  await cache.put(url,res);
+ }));
+ await self.skipWaiting();
 })()));
-
-self.addEventListener('activate', event => event.waitUntil((async () => {
-  await Promise.all((await caches.keys()).filter(name =>
-    name.startsWith(prefix) && name !== shellCache && name !== runtimeCache
-  ).map(name => caches.delete(name)));
-  await self.clients.claim();
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await self.clients.claim();
+ const keys=await caches.keys();
+ await Promise.all(keys.filter(x=>x.startsWith(prefix)&&x!==shellName&&x!==pyName).map(x=>caches.delete(x)));
 })()));
-
-async function checkRuntime(cache) {
-  return (await Promise.all(runtimeURLs.map(url => cache.match(url)))).every(Boolean);
-}
-
-async function saveRuntime(report) {
-  const cache = await caches.open(runtimeCache);
-  for (const [i,url] of runtimeURLs.entries()) {
-    if (!await cache.match(url)) {
-      const response = await fetch(url, {mode:'cors', credentials:'omit', signal: AbortSignal.timeout(60000)});
-      if (!response.ok || response.type === 'opaque') throw new Error('Не вдалося завантажити файл Python.');
-      await cache.put(url, response);
-    }
-    report(i + 1);
+async function complete(urls,name){return (await Promise.all(urls.map(url=>caches.match(url,{cacheName:name})))).every(Boolean);}
+async function prepare(report){
+ const cache=await caches.open(pyName);
+ for(let i=0;i<files.length;i++){
+  if(!await cache.match(files[i])){
+   const stopper=new AbortController(), timer=setTimeout(()=>stopper.abort(),60000);
+   try{const res=await fetch(files[i],{mode:'cors',credentials:'omit',signal:stopper.signal});if(!res.ok||res.type==='opaque')throw new Error('Файл Python недоступний.');await cache.put(files[i],res);}
+   finally{clearTimeout(timer);}
   }
+  report(i+1,files.length);
+ }
 }
-
-self.addEventListener('message', event => {
-  const port = event.ports[0];
-  const command = event.data?.command;
-  if (!port || !['status','download','confirm'].includes(command)) return;
-  event.waitUntil((async () => {
-    try {
-      const cache = await caches.open(runtimeCache);
-      if (command === 'download') {
-        downloadPending ||= saveRuntime(done => port.postMessage({progress:done,total:runtimeURLs.length}))
-          .finally(() => {downloadPending = null});
-        await downloadPending;
-      }
-      const complete = await checkRuntime(cache);
-      const shell = !!await (await caches.open(shellCache)).match(appURL);
-      if (command === 'confirm') {
-        if (!complete || !shell) throw new Error('Не всі офлайн-файли збережено.');
-        await cache.put(markerURL, new Response('verified 0.27.7'));
-      }
-      const ready = shell && complete && !!await cache.match(markerURL);
-      port.postMessage({ok:true,ready,complete});
-    } catch (error) {
-      port.postMessage({ok:false,error:error?.message || 'Не вдалося зберегти файли.'});
-    } finally {
-      port.close();
-    }
-  })());
+self.addEventListener('message',e=>{
+ const port=e.ports[0], cmd=e.data?.command;
+ if(!port||!['status','download','confirm'].includes(cmd))return;
+ e.waitUntil((async()=>{
+ try{
+ if(cmd==='download'){inflight||=prepare((n,t)=>port.postMessage({progress:n,total:t})).finally(()=>{inflight=null;});await inflight;}
+ const pyReady=await complete(files,pyName),shellReady=await complete(shell,shellName);
+ if(cmd==='confirm'){if(!pyReady||!shellReady)throw new Error('Не всі файли збережено.');await (await caches.open(pyName)).put(marker,new Response('verified worker 0.27.7'));}
+ const ready=pyReady&&shellReady&&!!(await caches.match(marker,{cacheName:pyName}));
+ port.postMessage({ok:true,ready});
+ }catch(err){port.postMessage({ok:false,error:(err?.name==='AbortError'?'Завантаження перервалося.':err?.message)||'Не вдалося зберегти файли.'});}
+ finally{port.close();}
+ })());
 });
-
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (req.mode === 'navigate' && url.origin === scope.origin &&
-      (url.pathname === scope.pathname || url.pathname === new URL(appURL).pathname)) {
-    event.respondWith((async () =>
-      await (await caches.open(shellCache)).match(appURL) || fetch(req)
-    )());
-    return;
-  }
-  const lifeURL = new URL('life.html', root);
-  if (url.origin === scope.origin && url.pathname === lifeURL.pathname) {
-    event.respondWith((async () => await caches.match(lifeURL.href, {cacheName:shellCache}) || fetch(req))());
-    return;
-  }
-  if (runtimeURLs.includes(req.url)) {
-    event.respondWith((async () => {
-      try {
-        const cached = await (await caches.open(runtimeCache)).match(req.url);
-        if (cached) return cached;
-      } catch (_) { /* Online use does not depend on Cache Storage. */ }
-      return fetch(req);
-    })());
-  }
+self.addEventListener('fetch',e=>{
+ const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);
+ const stable=new URL(url.pathname,url.origin).href;
+ const match=url.origin===base.origin&&(url.pathname===base.pathname||url.pathname===new URL(main).pathname)&&req.mode==='navigate'?main:shell.find(x=>x===stable);
+ if(match)e.respondWith((async()=>await caches.match(match,{cacheName:shellName})||fetch(req))());
+ else if(files.includes(req.url))e.respondWith((async()=>await caches.match(req.url,{cacheName:pyName})||fetch(req))());
 });
