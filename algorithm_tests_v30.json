@@ -1,0 +1,338 @@
+[
+  {
+    "id": "V30-001",
+    "input": "",
+    "expected": "1\n2\n3\n4\n5",
+    "actual": "1\n2\n3\n4\n5",
+    "passed": true
+  },
+  {
+    "id": "V30-002",
+    "input": "",
+    "expected": "2\n4\n6\n8\n10",
+    "actual": "2\n4\n6\n8\n10",
+    "passed": true
+  },
+  {
+    "id": "V30-003",
+    "input": "",
+    "expected": "5\n4\n3\n2\n1",
+    "actual": "5\n4\n3\n2\n1",
+    "passed": true
+  },
+  {
+    "id": "V30-004",
+    "input": "",
+    "expected": "201\n202\n203\n204\n205",
+    "actual": "201\n202\n203\n204\n205",
+    "passed": true
+  },
+  {
+    "id": "V30-005",
+    "input": "",
+    "expected": "7\n6\n5\n4\n3\n2",
+    "actual": "7\n6\n5\n4\n3\n2",
+    "passed": true
+  },
+  {
+    "id": "V30-006",
+    "input": "",
+    "expected": "5\n10\n15\n20\n25\n30",
+    "actual": "5\n10\n15\n20\n25\n30",
+    "passed": true
+  },
+  {
+    "id": "V30-007",
+    "input": "",
+    "expected": "3\n6\n9\n12\n15",
+    "actual": "3\n6\n9\n12\n15",
+    "passed": true
+  },
+  {
+    "id": "V30-008",
+    "input": "1\n",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "id": "V30-008",
+    "input": "3\n",
+    "expected": "1\n2\n3",
+    "actual": "1\n2\n3",
+    "passed": true
+  },
+  {
+    "id": "V30-008",
+    "input": "5\n",
+    "expected": "1\n2\n3\n4\n5",
+    "actual": "1\n2\n3\n4\n5",
+    "passed": true
+  },
+  {
+    "id": "V30-009",
+    "input": "1\n",
+    "expected": "1\nСтарт!",
+    "actual": "1\nСтарт!",
+    "passed": true
+  },
+  {
+    "id": "V30-009",
+    "input": "3\n",
+    "expected": "3\n2\n1\nСтарт!",
+    "actual": "3\n2\n1\nСтарт!",
+    "passed": true
+  },
+  {
+    "id": "V30-010",
+    "input": "",
+    "expected": "Перевірити: Атлас\nПеревірити: Казки\nПеревірити: Словник",
+    "actual": "Перевірити: Атлас\nПеревірити: Казки\nПеревірити: Словник",
+    "passed": true
+  },
+  {
+    "id": "V30-011",
+    "input": "",
+    "expected": "Підготувати: Математика\nПідготувати: Історія\nПідготувати: Інформатика",
+    "actual": "Підготувати: Математика\nПідготувати: Історія\nПідготувати: Інформатика",
+    "passed": true
+  },
+  {
+    "id": "V30-012",
+    "input": "",
+    "expected": "Доставити: Шкільна 1\nДоставити: Садова 8\nДоставити: Лісова 3",
+    "actual": "Доставити: Шкільна 1\nДоставити: Садова 8\nДоставити: Лісова 3",
+    "passed": true
+  },
+  {
+    "id": "V30-013",
+    "input": "",
+    "expected": "Купити: Хліб\nКупити: Молоко\nКупити: Сир",
+    "actual": "Купити: Хліб\nКупити: Молоко\nКупити: Сир",
+    "passed": true
+  },
+  {
+    "id": "V30-014",
+    "input": "",
+    "expected": "Викликати: Сокіл\nВикликати: Орли\nВикликати: Зірка",
+    "actual": "Викликати: Сокіл\nВикликати: Орли\nВикликати: Зірка",
+    "passed": true
+  },
+  {
+    "id": "V30-015",
+    "input": "",
+    "expected": "Зупинка: Музей\nЗупинка: Парк\nЗупинка: Театр",
+    "actual": "Зупинка: Музей\nЗупинка: Парк\nЗупинка: Театр",
+    "passed": true
+  },
+  {
+    "id": "V30-016",
+    "input": "",
+    "expected": "7\n9",
+    "actual": "7\n9",
+    "passed": true
+  },
+  {
+    "id": "V30-017",
+    "input": "",
+    "expected": "238",
+    "actual": "238",
+    "passed": true
+  },
+  {
+    "id": "V30-018",
+    "input": "Олена\n",
+    "expected": "Уже здав",
+    "actual": "Уже здав",
+    "passed": true
+  },
+  {
+    "id": "V30-018",
+    "input": "Максим\n",
+    "expected": "Уже здав",
+    "actual": "Уже здав",
+    "passed": true
+  },
+  {
+    "id": "V30-018",
+    "input": "невідомо\n",
+    "expected": "Викликати",
+    "actual": "Викликати",
+    "passed": true
+  },
+  {
+    "id": "V30-019",
+    "input": "Атлас\n",
+    "expected": "Є в наявності",
+    "actual": "Є в наявності",
+    "passed": true
+  },
+  {
+    "id": "V30-019",
+    "input": "Словник\n",
+    "expected": "Є в наявності",
+    "actual": "Є в наявності",
+    "passed": true
+  },
+  {
+    "id": "V30-019",
+    "input": "невідомо\n",
+    "expected": "Немає в наявності",
+    "actual": "Немає в наявності",
+    "passed": true
+  },
+  {
+    "id": "V30-020",
+    "input": "Іван\n",
+    "expected": "Записано",
+    "actual": "Записано",
+    "passed": true
+  },
+  {
+    "id": "V30-020",
+    "input": "Артем\n",
+    "expected": "Записано",
+    "actual": "Записано",
+    "passed": true
+  },
+  {
+    "id": "V30-020",
+    "input": "невідомо\n",
+    "expected": "Не записано",
+    "actual": "Не записано",
+    "passed": true
+  },
+  {
+    "id": "V30-021",
+    "input": "A1\n",
+    "expected": "Зайнято",
+    "actual": "Зайнято",
+    "passed": true
+  },
+  {
+    "id": "V30-021",
+    "input": "B2\n",
+    "expected": "Зайнято",
+    "actual": "Зайнято",
+    "passed": true
+  },
+  {
+    "id": "V30-021",
+    "input": "невідомо\n",
+    "expected": "Вільно",
+    "actual": "Вільно",
+    "passed": true
+  },
+  {
+    "id": "V30-022",
+    "input": "Хліб\n",
+    "expected": "Акція",
+    "actual": "Акція",
+    "passed": true
+  },
+  {
+    "id": "V30-022",
+    "input": "Чай\n",
+    "expected": "Акція",
+    "actual": "Акція",
+    "passed": true
+  },
+  {
+    "id": "V30-022",
+    "input": "невідомо\n",
+    "expected": "Звичайна ціна",
+    "actual": "Звичайна ціна",
+    "passed": true
+  },
+  {
+    "id": "V30-023",
+    "input": "Борщ\n",
+    "expected": "Є в меню",
+    "actual": "Є в меню",
+    "passed": true
+  },
+  {
+    "id": "V30-023",
+    "input": "Салат\n",
+    "expected": "Є в меню",
+    "actual": "Є в меню",
+    "passed": true
+  },
+  {
+    "id": "V30-023",
+    "input": "невідомо\n",
+    "expected": "Немає в меню",
+    "actual": "Немає в меню",
+    "passed": true
+  },
+  {
+    "id": "V30-024",
+    "input": "Школа\n",
+    "expected": "Є на маршруті",
+    "actual": "Є на маршруті",
+    "passed": true
+  },
+  {
+    "id": "V30-024",
+    "input": "Вокзал\n",
+    "expected": "Є на маршруті",
+    "actual": "Є на маршруті",
+    "passed": true
+  },
+  {
+    "id": "V30-024",
+    "input": "невідомо\n",
+    "expected": "Немає на маршруті",
+    "actual": "Немає на маршруті",
+    "passed": true
+  },
+  {
+    "id": "V30-025",
+    "input": "101\n",
+    "expected": "Дублікат",
+    "actual": "Дублікат",
+    "passed": true
+  },
+  {
+    "id": "V30-025",
+    "input": "102\n",
+    "expected": "Прийняти",
+    "actual": "Прийняти",
+    "passed": true
+  },
+  {
+    "id": "V30-025",
+    "input": "108\n",
+    "expected": "Дублікат",
+    "actual": "Дублікат",
+    "passed": true
+  },
+  {
+    "id": "V30-026",
+    "input": "",
+    "expected": "Викликати: Анна\nВикликати: Олена\nВикликати: Іван",
+    "actual": "Викликати: Анна\nВикликати: Олена\nВикликати: Іван",
+    "passed": true
+  },
+  {
+    "id": "V30-027",
+    "input": "Атлас\n",
+    "expected": "Знайдено",
+    "actual": "Знайдено",
+    "passed": true
+  },
+  {
+    "id": "V30-027",
+    "input": "Словник\n",
+    "expected": "Знайдено",
+    "actual": "Знайдено",
+    "passed": true
+  },
+  {
+    "id": "V30-027",
+    "input": "Комікс\n",
+    "expected": "Не знайдено",
+    "actual": "Не знайдено",
+    "passed": true
+  }
+]

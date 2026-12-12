@@ -1,0 +1,52 @@
+[
+  {
+    "id": "v40alias",
+    "input": "",
+    "output": "9.0\n9.0\nTrue"
+  },
+  {
+    "id": "V40-001",
+    "input": "3\n4\n",
+    "output": "5.0"
+  },
+  {
+    "id": "V40-001",
+    "input": "6\n8\n",
+    "output": "10.0"
+  },
+  {
+    "id": "V40-002",
+    "input": "17\n",
+    "output": "3"
+  },
+  {
+    "id": "V40-002",
+    "input": "16\n",
+    "output": "2"
+  },
+  {
+    "id": "V40-002",
+    "input": "0\n",
+    "output": "0"
+  },
+  {
+    "id": "V40-003",
+    "input": "1\n",
+    "output": "True"
+  },
+  {
+    "id": "V40-003",
+    "input": "20\n",
+    "output": "True"
+  },
+  {
+    "id": "V40-004",
+    "input": "21\n",
+    "output": "21"
+  },
+  {
+    "id": "V40-004",
+    "input": "-5\n",
+    "output": "-5"
+  }
+]

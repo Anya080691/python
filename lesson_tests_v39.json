@@ -1,0 +1,167 @@
+[
+  {
+    "id": "v39import",
+    "input": "",
+    "output": "14.14\n14.14\n14.14"
+  },
+  {
+    "id": "v39math",
+    "input": "",
+    "output": "5.0"
+  },
+  {
+    "id": "v39random",
+    "input": "",
+    "output": "True\n4\nTrue"
+  },
+  {
+    "id": "v39guessfixed",
+    "input": "3\n9\n7\n",
+    "output": "Більше\nМенше\nВгадано"
+  },
+  {
+    "id": "v39guessrandom",
+    "input": "",
+    "output": "Більше\nМенше\nВгадано"
+  },
+  {
+    "id": "v39seed",
+    "input": "",
+    "output": "True\n['А', 'Б', 'В']"
+  },
+  {
+    "id": "V39-001",
+    "input": "81\n",
+    "output": "9.0"
+  },
+  {
+    "id": "V39-001",
+    "input": "0\n",
+    "output": "0.0"
+  },
+  {
+    "id": "V39-002",
+    "input": "9\n",
+    "output": "3"
+  },
+  {
+    "id": "V39-002",
+    "input": "8\n",
+    "output": "2"
+  },
+  {
+    "id": "V39-003",
+    "input": "3\n4\n",
+    "output": "5.0"
+  },
+  {
+    "id": "V39-003",
+    "input": "0\n5\n",
+    "output": "5.0"
+  },
+  {
+    "id": "V39-004",
+    "input": "2\n",
+    "output": "12.57"
+  },
+  {
+    "id": "V39-004",
+    "input": "0\n",
+    "output": "0.00"
+  },
+  {
+    "id": "V39-005",
+    "input": "",
+    "output": "True"
+  },
+  {
+    "id": "V39-006",
+    "input": "",
+    "output": "True"
+  },
+  {
+    "id": "V39-007",
+    "input": "4\n",
+    "output": "4"
+  },
+  {
+    "id": "V39-007",
+    "input": "-2\n",
+    "output": "-2"
+  },
+  {
+    "id": "V39-008",
+    "input": "",
+    "output": "True"
+  },
+  {
+    "id": "V39-009",
+    "input": "",
+    "output": "True"
+  },
+  {
+    "id": "V39-010",
+    "input": "7\n",
+    "output": "Вгадано"
+  },
+  {
+    "id": "V39-010",
+    "input": "3\n9\n7\n",
+    "output": "Більше\nМенше\nВгадано"
+  },
+  {
+    "id": "V39-011",
+    "input": "7\n7\n",
+    "output": "Вгадано"
+  },
+  {
+    "id": "V39-011",
+    "input": "7\n1\n2\n3\n",
+    "output": "Більше\nБільше\nБільше\nНе вгадано"
+  },
+  {
+    "id": "V39-011",
+    "input": "7\n8\n1\n7\n",
+    "output": "Менше\nБільше\nВгадано"
+  },
+  {
+    "id": "V39-012",
+    "input": "7\n0\n11\n7\n",
+    "output": "Поза межами\nПоза межами\nВгадано"
+  },
+  {
+    "id": "V39-012",
+    "input": "7\n1\n2\n3\n",
+    "output": "Більше\nБільше\nБільше\nНе вгадано"
+  },
+  {
+    "id": "V39-013",
+    "input": "42\n",
+    "output": "True"
+  },
+  {
+    "id": "V39-013",
+    "input": "0\n",
+    "output": "True"
+  },
+  {
+    "id": "V39-014",
+    "input": "",
+    "output": "[1, 2, 3, 4]"
+  },
+  {
+    "id": "V39-015",
+    "input": "3\n",
+    "output": "1: 1\n2: 4\n3: 9"
+  },
+  {
+    "id": "V39-015",
+    "input": "1\n",
+    "output": "1: 1"
+  },
+  {
+    "id": "V39-016",
+    "input": "",
+    "output": "100\n95\n90\n85\n80\n75\n70\n65\n60\n55\n50\n45\n40\n35\n30\n25\n20\n15\n10\n5\n0"
+  }
+]

@@ -1,0 +1,597 @@
+[
+  {
+    "id": "V31-001",
+    "input": "",
+    "expected": "0\n1\n2\n3",
+    "actual": "0\n1\n2\n3",
+    "passed": true
+  },
+  {
+    "id": "V31-002",
+    "input": "",
+    "expected": "0\n1\n2\n3\n4\n5",
+    "actual": "0\n1\n2\n3\n4\n5",
+    "passed": true
+  },
+  {
+    "id": "V31-003",
+    "input": "",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-004",
+    "input": "",
+    "expected": "4\n5\n6\n7\n8",
+    "actual": "4\n5\n6\n7\n8",
+    "passed": true
+  },
+  {
+    "id": "V31-005",
+    "input": "",
+    "expected": "10\n11\n12\n13\n14\n15",
+    "actual": "10\n11\n12\n13\n14\n15",
+    "passed": true
+  },
+  {
+    "id": "V31-006",
+    "input": "",
+    "expected": "20\n21\n22\n23",
+    "actual": "20\n21\n22\n23",
+    "passed": true
+  },
+  {
+    "id": "V31-007",
+    "input": "",
+    "expected": "0\n15\n30\n45\n60",
+    "actual": "0\n15\n30\n45\n60",
+    "passed": true
+  },
+  {
+    "id": "V31-008",
+    "input": "",
+    "expected": "10\n8\n6\n4\n2",
+    "actual": "10\n8\n6\n4\n2",
+    "passed": true
+  },
+  {
+    "id": "V31-009",
+    "input": "",
+    "expected": "0\n30\n60\n90",
+    "actual": "0\n30\n60\n90",
+    "passed": true
+  },
+  {
+    "id": "V31-010",
+    "input": "",
+    "expected": "12\n9\n6\n3",
+    "actual": "12\n9\n6\n3",
+    "passed": true
+  },
+  {
+    "id": "V31-011",
+    "input": "",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-012",
+    "input": "3\n",
+    "expected": "0\n1\n2",
+    "actual": "0\n1\n2",
+    "passed": true
+  },
+  {
+    "id": "V31-012",
+    "input": "0\n",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-012",
+    "input": "1\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-013",
+    "input": "3\n5\n",
+    "expected": "3\n4\n5",
+    "actual": "3\n4\n5",
+    "passed": true
+  },
+  {
+    "id": "V31-013",
+    "input": "7\n7\n",
+    "expected": "7",
+    "actual": "7",
+    "passed": true
+  },
+  {
+    "id": "V31-014",
+    "input": "4\n",
+    "expected": "4\n3\n2\n1",
+    "actual": "4\n3\n2\n1",
+    "passed": true
+  },
+  {
+    "id": "V31-014",
+    "input": "1\n",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "id": "V31-015",
+    "input": "",
+    "expected": "Червоний\nЖовтий\nЗелений\nЧервоний\nЖовтий\nЗелений",
+    "actual": "Червоний\nЖовтий\nЗелений\nЧервоний\nЖовтий\nЗелений",
+    "passed": true
+  },
+  {
+    "id": "V31-016",
+    "input": "",
+    "expected": "Присісти\nВстати\nПрисісти\nВстати\nПрисісти\nВстати",
+    "actual": "Присісти\nВстати\nПрисісти\nВстати\nПрисісти\nВстати",
+    "passed": true
+  },
+  {
+    "id": "V31-017",
+    "input": "",
+    "expected": "Перевірка\nЗліт",
+    "actual": "Перевірка\nЗліт",
+    "passed": true
+  },
+  {
+    "id": "V31-018",
+    "input": "",
+    "expected": "Відкрити штори\nУвімкнути світло\nВідкрити штори\nУвімкнути світло",
+    "actual": "Відкрити штори\nУвімкнути світло\nВідкрити штори\nУвімкнути світло",
+    "passed": true
+  },
+  {
+    "id": "V31-019",
+    "input": "0\n",
+    "expected": "32.0",
+    "actual": "32.0",
+    "passed": true
+  },
+  {
+    "id": "V31-019",
+    "input": "100\n",
+    "expected": "212.0",
+    "actual": "212.0",
+    "passed": true
+  },
+  {
+    "id": "V31-019",
+    "input": "-40\n",
+    "expected": "-40.0",
+    "actual": "-40.0",
+    "passed": true
+  },
+  {
+    "id": "V31-020",
+    "input": "0\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-020",
+    "input": "5\n",
+    "expected": "300",
+    "actual": "300",
+    "passed": true
+  },
+  {
+    "id": "V31-020",
+    "input": "12\n",
+    "expected": "720",
+    "actual": "720",
+    "passed": true
+  },
+  {
+    "id": "V31-021",
+    "input": "0\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-021",
+    "input": "12\n",
+    "expected": "36",
+    "actual": "36",
+    "passed": true
+  },
+  {
+    "id": "V31-022",
+    "input": "0\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-022",
+    "input": "3\n",
+    "expected": "60",
+    "actual": "60",
+    "passed": true
+  },
+  {
+    "id": "V31-023",
+    "input": "20 65 99 100 103\n",
+    "expected": "100",
+    "actual": "100",
+    "passed": true
+  },
+  {
+    "id": "V31-023",
+    "input": "99 98\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-023",
+    "input": "\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-024",
+    "input": "18 25 30 31\n",
+    "expected": "30",
+    "actual": "30",
+    "passed": true
+  },
+  {
+    "id": "V31-024",
+    "input": "29 28\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-024",
+    "input": "\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-025",
+    "input": "20 55 89 90 95\n",
+    "expected": "90",
+    "actual": "90",
+    "passed": true
+  },
+  {
+    "id": "V31-025",
+    "input": "89 88\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-025",
+    "input": "\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-026",
+    "input": "80 50 16 15 10\n",
+    "expected": "15",
+    "actual": "15",
+    "passed": true
+  },
+  {
+    "id": "V31-026",
+    "input": "16 17\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-026",
+    "input": "\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-027",
+    "input": "50 25 11 10 5\n",
+    "expected": "10",
+    "actual": "10",
+    "passed": true
+  },
+  {
+    "id": "V31-027",
+    "input": "11 12\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-027",
+    "input": "\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-028",
+    "input": "5 12 19 20 24\n",
+    "expected": "20",
+    "actual": "20",
+    "passed": true
+  },
+  {
+    "id": "V31-028",
+    "input": "19 18\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-028",
+    "input": "\n",
+    "expected": "Немає сигналу",
+    "actual": "Немає сигналу",
+    "passed": true
+  },
+  {
+    "id": "V31-029",
+    "input": "10 30 59 60 65\n",
+    "expected": "60",
+    "actual": "60",
+    "passed": true
+  },
+  {
+    "id": "V31-029",
+    "input": "1 2\n",
+    "expected": "Не знайдено",
+    "actual": "Не знайдено",
+    "passed": true
+  },
+  {
+    "id": "V31-029",
+    "input": "\n",
+    "expected": "Не знайдено",
+    "actual": "Не знайдено",
+    "passed": true
+  },
+  {
+    "id": "V31-030",
+    "input": "20 70 99 100\n",
+    "expected": "100",
+    "actual": "100",
+    "passed": true
+  },
+  {
+    "id": "V31-030",
+    "input": "1 2\n",
+    "expected": "Не знайдено",
+    "actual": "Не знайдено",
+    "passed": true
+  },
+  {
+    "id": "V31-030",
+    "input": "\n",
+    "expected": "Не знайдено",
+    "actual": "Не знайдено",
+    "passed": true
+  },
+  {
+    "id": "V31-031",
+    "input": "1 2 3 4 5 6\n",
+    "expected": "5",
+    "actual": "5",
+    "passed": true
+  },
+  {
+    "id": "V31-031",
+    "input": "1 2\n",
+    "expected": "Не знайдено",
+    "actual": "Не знайдено",
+    "passed": true
+  },
+  {
+    "id": "V31-031",
+    "input": "\n",
+    "expected": "Не знайдено",
+    "actual": "Не знайдено",
+    "passed": true
+  },
+  {
+    "id": "V31-032",
+    "input": "20 -999 22\n",
+    "expected": "20\n22",
+    "actual": "20\n22",
+    "passed": true
+  },
+  {
+    "id": "V31-032",
+    "input": "\n",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-033",
+    "input": "120 0 135\n",
+    "expected": "120\n135",
+    "actual": "120\n135",
+    "passed": true
+  },
+  {
+    "id": "V31-033",
+    "input": "\n",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-034",
+    "input": "1 -1 3\n",
+    "expected": "1\n3",
+    "actual": "1\n3",
+    "passed": true
+  },
+  {
+    "id": "V31-034",
+    "input": "\n",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-040",
+    "input": "2\n",
+    "expected": "Сигнал\nСигнал",
+    "actual": "Сигнал\nСигнал",
+    "passed": true
+  },
+  {
+    "id": "V31-040",
+    "input": "0\n",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-041",
+    "input": "4\n",
+    "expected": "12",
+    "actual": "12",
+    "passed": true
+  },
+  {
+    "id": "V31-041",
+    "input": "0\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-042",
+    "input": "2\n4\n",
+    "expected": "День 2\nДень 3\nДень 4",
+    "actual": "День 2\nДень 3\nДень 4",
+    "passed": true
+  },
+  {
+    "id": "V31-042",
+    "input": "7\n7\n",
+    "expected": "День 7",
+    "actual": "День 7",
+    "passed": true
+  },
+  {
+    "id": "V31-043",
+    "input": "",
+    "expected": "15",
+    "actual": "15",
+    "passed": true
+  },
+  {
+    "id": "V31-044",
+    "input": "",
+    "expected": "90\n75\n60\n45\n30\n15\n0",
+    "actual": "90\n75\n60\n45\n30\n15\n0",
+    "passed": true
+  },
+  {
+    "id": "V31-045",
+    "input": "10\n",
+    "expected": "0\n4\n8",
+    "actual": "0\n4\n8",
+    "passed": true
+  },
+  {
+    "id": "V31-045",
+    "input": "0\n",
+    "expected": "",
+    "actual": "",
+    "passed": true
+  },
+  {
+    "id": "V31-045",
+    "input": "4\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-046",
+    "input": "Сокіл\n7\n",
+    "expected": "Сокіл: 7",
+    "actual": "Сокіл: 7",
+    "passed": true
+  },
+  {
+    "id": "V31-046",
+    "input": "Леви\n0\n",
+    "expected": "Леви: 0",
+    "actual": "Леви: 0",
+    "passed": true
+  },
+  {
+    "id": "V31-047",
+    "input": "Космос\nТелескоп\n",
+    "expected": "Зала: Космос; експонат: Телескоп",
+    "actual": "Зала: Космос; експонат: Телескоп",
+    "passed": true
+  },
+  {
+    "id": "V31-047",
+    "input": "Історія\nМонета\n",
+    "expected": "Зала: Історія; експонат: Монета",
+    "actual": "Зала: Історія; експонат: Монета",
+    "passed": true
+  },
+  {
+    "id": "V31-048",
+    "input": "4\n10\n",
+    "expected": "40",
+    "actual": "40",
+    "passed": true
+  },
+  {
+    "id": "V31-048",
+    "input": "0\n8\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-049",
+    "input": "green red green yellow\n",
+    "expected": "2",
+    "actual": "2",
+    "passed": true
+  },
+  {
+    "id": "V31-049",
+    "input": "\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  },
+  {
+    "id": "V31-049",
+    "input": "red yellow\n",
+    "expected": "0",
+    "actual": "0",
+    "passed": true
+  }
+]

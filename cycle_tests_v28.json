@@ -1,0 +1,1244 @@
+[
+  {
+    "id": "V28-001",
+    "input": "0427",
+    "expected": "Доступ дозволено\nМеню операцій",
+    "status": "passed"
+  },
+  {
+    "id": "V28-001",
+    "input": "1111\n0427",
+    "expected": "Неправильний PIN\nДоступ дозволено\nМеню операцій",
+    "status": "passed"
+  },
+  {
+    "id": "V28-001",
+    "input": "1111\n2222\n3333",
+    "expected": "Неправильний PIN\nНеправильний PIN\nНеправильний PIN\nДоступ заблоковано",
+    "status": "passed"
+  },
+  {
+    "id": "V28-002",
+    "input": "40\n65\nоплатити",
+    "expected": "До сплати: 105 грн",
+    "status": "passed"
+  },
+  {
+    "id": "V28-002",
+    "input": "оплатити",
+    "expected": "До сплати: 0 грн",
+    "status": "passed"
+  },
+  {
+    "id": "V28-002",
+    "input": "5\n0\n9\nоплатити",
+    "expected": "До сплати: 14 грн",
+    "status": "passed"
+  },
+  {
+    "id": "V28-003",
+    "input": "баланс\nбаланс\nвихід",
+    "expected": "Баланс: 300 грн\nБаланс: 300 грн\nСесію завершено",
+    "status": "passed"
+  },
+  {
+    "id": "V28-003",
+    "input": "вихід",
+    "expected": "Сесію завершено",
+    "status": "passed"
+  },
+  {
+    "id": "V28-003",
+    "input": "невідомо\nвихід",
+    "expected": "Невідома команда\nСесію завершено",
+    "status": "passed"
+  },
+  {
+    "id": "V28-004",
+    "input": "4\nзайнято\nвільно",
+    "expected": "Запис: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-004",
+    "input": "1\nвільно",
+    "expected": "Запис: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-004",
+    "input": "2\nзайнято\nзайнято",
+    "expected": "Місць немає",
+    "status": "passed"
+  },
+  {
+    "id": "V28-005",
+    "input": "7",
+    "expected": "Вгадано",
+    "status": "passed"
+  },
+  {
+    "id": "V28-005",
+    "input": "2\n9\n7",
+    "expected": "Більше\nМенше\nВгадано",
+    "status": "passed"
+  },
+  {
+    "id": "V28-005",
+    "input": "1\n2\n3\n4\n5",
+    "expected": "Більше\nБільше\nБільше\nБільше\nБільше\nСпроби вичерпано",
+    "status": "passed"
+  },
+  {
+    "id": "V28-006",
+    "input": "4\n001\n023\n001",
+    "expected": "Позиція: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-006",
+    "input": "1\n12\n12",
+    "expected": "Позиція: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-006",
+    "input": "2\n5\n1\n2",
+    "expected": "Не знайдено",
+    "status": "passed"
+  },
+  {
+    "id": "V28-007",
+    "input": "3\n0\n2\n3",
+    "expected": "Ряд: 3",
+    "status": "passed"
+  },
+  {
+    "id": "V28-007",
+    "input": "2\n4",
+    "expected": "Ряд: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-007",
+    "input": "5\n0\n2\n4\n1\n4",
+    "expected": "Немає місць поруч",
+    "status": "passed"
+  },
+  {
+    "id": "V28-008",
+    "input": "так\nні\nтак\nкінець",
+    "expected": "Так: 2\nНі: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-008",
+    "input": "кінець",
+    "expected": "Так: 0\nНі: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-008",
+    "input": "ні\nні\nкінець",
+    "expected": "Так: 0\nНі: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-009",
+    "input": "20\n30\n50",
+    "expected": "Разом: 100",
+    "status": "passed"
+  },
+  {
+    "id": "V28-009",
+    "input": "100",
+    "expected": "Разом: 100",
+    "status": "passed"
+  },
+  {
+    "id": "V28-009",
+    "input": "101",
+    "expected": "Разом: 101",
+    "status": "passed"
+  },
+  {
+    "id": "V28-010",
+    "input": "10\n25\n20",
+    "expected": "Разом: 55",
+    "status": "passed"
+  },
+  {
+    "id": "V28-010",
+    "input": "50",
+    "expected": "Разом: 50",
+    "status": "passed"
+  },
+  {
+    "id": "V28-010",
+    "input": "51",
+    "expected": "Разом: 51",
+    "status": "passed"
+  },
+  {
+    "id": "V28-011",
+    "input": "30\n40\n20",
+    "expected": "Разом: 90",
+    "status": "passed"
+  },
+  {
+    "id": "V28-011",
+    "input": "80",
+    "expected": "Разом: 80",
+    "status": "passed"
+  },
+  {
+    "id": "V28-011",
+    "input": "81",
+    "expected": "Разом: 81",
+    "status": "passed"
+  },
+  {
+    "id": "V28-012",
+    "input": "10\n20\n30",
+    "expected": "Разом: 60",
+    "status": "passed"
+  },
+  {
+    "id": "V28-012",
+    "input": "60",
+    "expected": "Разом: 60",
+    "status": "passed"
+  },
+  {
+    "id": "V28-012",
+    "input": "61",
+    "expected": "Разом: 61",
+    "status": "passed"
+  },
+  {
+    "id": "V28-013",
+    "input": "12\n19",
+    "expected": "Разом: 31",
+    "status": "passed"
+  },
+  {
+    "id": "V28-013",
+    "input": "30",
+    "expected": "Разом: 30",
+    "status": "passed"
+  },
+  {
+    "id": "V28-013",
+    "input": "31",
+    "expected": "Разом: 31",
+    "status": "passed"
+  },
+  {
+    "id": "V28-014",
+    "input": "15\n15\n15",
+    "expected": "Разом: 45",
+    "status": "passed"
+  },
+  {
+    "id": "V28-014",
+    "input": "45",
+    "expected": "Разом: 45",
+    "status": "passed"
+  },
+  {
+    "id": "V28-014",
+    "input": "46",
+    "expected": "Разом: 46",
+    "status": "passed"
+  },
+  {
+    "id": "V28-015",
+    "input": "3\n3\n8\n9",
+    "expected": "Номер: 3",
+    "status": "passed"
+  },
+  {
+    "id": "V28-015",
+    "input": "3\n9",
+    "expected": "Номер: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-015",
+    "input": "3\n1\n8\n0",
+    "expected": "Номер: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-016",
+    "input": "3\n80\n11\n10",
+    "expected": "Номер: 3",
+    "status": "passed"
+  },
+  {
+    "id": "V28-016",
+    "input": "3\n0",
+    "expected": "Номер: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-016",
+    "input": "3\n50\n30\n11",
+    "expected": "Номер: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-017",
+    "input": "3\n100\n119\n120",
+    "expected": "Номер: 3",
+    "status": "passed"
+  },
+  {
+    "id": "V28-017",
+    "input": "3\n200",
+    "expected": "Номер: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-017",
+    "input": "3\n100\n110\n119",
+    "expected": "Номер: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-018",
+    "input": "3\n10\n25\n26",
+    "expected": "Номер: 3",
+    "status": "passed"
+  },
+  {
+    "id": "V28-018",
+    "input": "3\n30",
+    "expected": "Номер: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-018",
+    "input": "3\n10\n25\n5",
+    "expected": "Номер: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-019",
+    "input": "3\n0\n0\n4",
+    "expected": "Номер: 3",
+    "status": "passed"
+  },
+  {
+    "id": "V28-019",
+    "input": "3\n1",
+    "expected": "Номер: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-019",
+    "input": "3\n0\n0\n0",
+    "expected": "Номер: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-020",
+    "input": "3\n1\n3\n8",
+    "expected": "Номер: 3",
+    "status": "passed"
+  },
+  {
+    "id": "V28-020",
+    "input": "3\n2",
+    "expected": "Номер: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-020",
+    "input": "3\n1\n3\n5",
+    "expected": "Номер: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-021",
+    "input": "3\n10\n-1\n20",
+    "expected": "Сума: 30",
+    "status": "passed"
+  },
+  {
+    "id": "V28-021",
+    "input": "2\n-1\n-1",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-021",
+    "input": "2\n0\n15",
+    "expected": "Сума: 15",
+    "status": "passed"
+  },
+  {
+    "id": "V28-022",
+    "input": "3\n100\n-30\n20",
+    "expected": "Сума: 120",
+    "status": "passed"
+  },
+  {
+    "id": "V28-022",
+    "input": "2\n-5\n0",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-022",
+    "input": "2\n50\n10",
+    "expected": "Сума: 60",
+    "status": "passed"
+  },
+  {
+    "id": "V28-023",
+    "input": "3\n0\n4\n5",
+    "expected": "Сума: 9",
+    "status": "passed"
+  },
+  {
+    "id": "V28-023",
+    "input": "2\n0\n0",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-023",
+    "input": "2\n3\n6",
+    "expected": "Сума: 9",
+    "status": "passed"
+  },
+  {
+    "id": "V28-024",
+    "input": "4\n100\n300\n-2\n250",
+    "expected": "Сума: 350",
+    "status": "passed"
+  },
+  {
+    "id": "V28-024",
+    "input": "2\n-1\n251",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-024",
+    "input": "2\n0\n250",
+    "expected": "Сума: 250",
+    "status": "passed"
+  },
+  {
+    "id": "V28-025",
+    "input": "3\n35\n0\n40",
+    "expected": "Сума: 75",
+    "status": "passed"
+  },
+  {
+    "id": "V28-025",
+    "input": "2\n0\n0",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-025",
+    "input": "2\n20\n15",
+    "expected": "Сума: 35",
+    "status": "passed"
+  },
+  {
+    "id": "V28-026",
+    "input": "3\n-3\n-999\n5",
+    "expected": "Сума: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-026",
+    "input": "2\n-999\n-999",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-026",
+    "input": "2\n-10\n-2",
+    "expected": "Сума: -12",
+    "status": "passed"
+  },
+  {
+    "id": "V28-027",
+    "input": "3\n50\n-1\n30",
+    "expected": "Сума: 80",
+    "status": "passed"
+  },
+  {
+    "id": "V28-027",
+    "input": "2\n-1\n-1",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-027",
+    "input": "2\n0\n1",
+    "expected": "Сума: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-028",
+    "input": "3\n10\n21\n20",
+    "expected": "Сума: 30",
+    "status": "passed"
+  },
+  {
+    "id": "V28-028",
+    "input": "2\n21\n50",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-028",
+    "input": "2\n20\n1",
+    "expected": "Сума: 21",
+    "status": "passed"
+  },
+  {
+    "id": "V28-029",
+    "input": "3\n5\n-3\n7",
+    "expected": "Сума: 12",
+    "status": "passed"
+  },
+  {
+    "id": "V28-029",
+    "input": "2\n-5\n-1",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-029",
+    "input": "2\n0\n4",
+    "expected": "Сума: 4",
+    "status": "passed"
+  },
+  {
+    "id": "V28-030",
+    "input": "3\n4\n5\n10",
+    "expected": "Сума: 15",
+    "status": "passed"
+  },
+  {
+    "id": "V28-030",
+    "input": "2\n0\n4",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-030",
+    "input": "2\n5\n5",
+    "expected": "Сума: 10",
+    "status": "passed"
+  },
+  {
+    "id": "V28-031",
+    "input": "3\nОля\n\nІван",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-031",
+    "input": "2\n \n ",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-031",
+    "input": "2\nА\nБ",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-032",
+    "input": "3\nповернено\nвидано\nповернено",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-032",
+    "input": "1\nвидано",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-032",
+    "input": "1\nповернено",
+    "expected": "Кількість: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-033",
+    "input": "3\nнове\nзакрито\nнове",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-033",
+    "input": "1\nзакрито",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-033",
+    "input": "1\nнове",
+    "expected": "Кількість: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-034",
+    "input": "3\nнедійсний\nдійсний\nдійсний",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-034",
+    "input": "1\nнедійсний",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-034",
+    "input": "1\nдійсний",
+    "expected": "Кількість: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-035",
+    "input": "3\nтак\nпропуск\nні",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-035",
+    "input": "1\nпропуск",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-035",
+    "input": "1\nні",
+    "expected": "Кількість: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-036",
+    "input": "3\nдрук\nскасовано\nдрук",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-036",
+    "input": "1\nскасовано",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-036",
+    "input": "1\nдрук",
+    "expected": "Кількість: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-037",
+    "input": "3\nдоступно\nвідсутній\nдоступно",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-037",
+    "input": "1\nвідсутній",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-037",
+    "input": "1\nдоступно",
+    "expected": "Кількість: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-038",
+    "input": "3\nпрочитано\nнове\nнове",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-038",
+    "input": "1\nпрочитано",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-038",
+    "input": "1\nнове",
+    "expected": "Кількість: 1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-039",
+    "input": "5",
+    "expected": "1\n2\n4\n5",
+    "status": "passed"
+  },
+  {
+    "id": "V28-039",
+    "input": "1",
+    "expected": "1",
+    "status": "passed"
+  },
+  {
+    "id": "V28-039",
+    "input": "3",
+    "expected": "1\n2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-040",
+    "input": "3\n  \n  довідка \nстатус",
+    "expected": "Запит: довідка\nЗапит: статус",
+    "status": "passed"
+  },
+  {
+    "id": "V28-040",
+    "input": "2\n \n ",
+    "expected": "",
+    "status": "passed"
+  },
+  {
+    "id": "V28-040",
+    "input": "1\nтак",
+    "expected": "Запит: так",
+    "status": "passed"
+  },
+  {
+    "id": "V28-041",
+    "input": "12\nскасувати\n25\nоплатити",
+    "expected": "Сума: 37",
+    "status": "passed"
+  },
+  {
+    "id": "V28-041",
+    "input": "оплатити",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-041",
+    "input": "скасувати\nоплатити",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-042",
+    "input": "5\nвідмова\n7\nзакрити",
+    "expected": "Сума: 12",
+    "status": "passed"
+  },
+  {
+    "id": "V28-042",
+    "input": "закрити",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-042",
+    "input": "відмова\nзакрити",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-043",
+    "input": "100\nскасовано\n50\nзавершити",
+    "expected": "Сума: 150",
+    "status": "passed"
+  },
+  {
+    "id": "V28-043",
+    "input": "завершити",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-043",
+    "input": "скасовано\nзавершити",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-044",
+    "input": "Кобзар\nпомилка\nЛісова пісня\nготово",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-044",
+    "input": "готово",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-044",
+    "input": "помилка\nготово",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-045",
+    "input": "Учасник 1\nдублікат\nУчасник 2\nзакрити",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-045",
+    "input": "закрити",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-045",
+    "input": "дублікат\nзакрити",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-046",
+    "input": "7\nбрак\n8\nстоп",
+    "expected": "Сума: 15",
+    "status": "passed"
+  },
+  {
+    "id": "V28-046",
+    "input": "стоп",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-046",
+    "input": "брак\nстоп",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-047",
+    "input": "так\nпропустити\nні\nнадіслати",
+    "expected": "Кількість: 2",
+    "status": "passed"
+  },
+  {
+    "id": "V28-047",
+    "input": "надіслати",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-047",
+    "input": "пропустити\nнадіслати",
+    "expected": "Кількість: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-048",
+    "input": "3\nнепридатно\n4\nфініш",
+    "expected": "Сума: 7",
+    "status": "passed"
+  },
+  {
+    "id": "V28-048",
+    "input": "фініш",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-048",
+    "input": "непридатно\nфініш",
+    "expected": "Сума: 0",
+    "status": "passed"
+  },
+  {
+    "id": "V28-049",
+    "input": "0427\n\nбаланс\nвихід",
+    "expected": "Баланс: 500 грн\nСесію завершено",
+    "status": "passed"
+  },
+  {
+    "id": "V28-049",
+    "input": "1111",
+    "expected": "Відмовлено",
+    "status": "passed"
+  },
+  {
+    "id": "V28-049",
+    "input": "0427\nінше\nвихід",
+    "expected": "Невідома команда\nСесію завершено",
+    "status": "passed"
+  },
+  {
+    "id": "V28-050",
+    "input": "40\nabc\n10001\n20\nоплатити",
+    "expected": "Помилка ціни\nПомилка ціни\nДо сплати: 60 грн",
+    "status": "passed"
+  },
+  {
+    "id": "V28-050",
+    "input": "оплатити",
+    "expected": "До сплати: 0 грн",
+    "status": "passed"
+  },
+  {
+    "id": "V28-050",
+    "input": "0\n10000\nоплатити",
+    "expected": "До сплати: 10000 грн",
+    "status": "passed"
+  },
+  {
+    "id": "S281",
+    "input": "9",
+    "expected": "Перший дільник: 3",
+    "status": "passed"
+  },
+  {
+    "id": "S281",
+    "input": "7",
+    "expected": "Перший дільник: 7",
+    "status": "passed"
+  },
+  {
+    "id": "S281",
+    "input": "2",
+    "expected": "Перший дільник: 2",
+    "status": "passed"
+  },
+  {
+    "id": "S282",
+    "input": "1",
+    "expected": "Не просте",
+    "status": "passed"
+  },
+  {
+    "id": "S282",
+    "input": "2",
+    "expected": "Просте",
+    "status": "passed"
+  },
+  {
+    "id": "S282",
+    "input": "9",
+    "expected": "Не просте",
+    "status": "passed"
+  },
+  {
+    "id": "S283",
+    "input": "3\n9\n1\n9",
+    "expected": "Число знайдено",
+    "status": "passed"
+  },
+  {
+    "id": "S283",
+    "input": "2\n2\n0\n1",
+    "expected": "Число не знайдено",
+    "status": "passed"
+  },
+  {
+    "id": "S283",
+    "input": "1\n0\n0",
+    "expected": "Число знайдено",
+    "status": "passed"
+  },
+  {
+    "id": "S284",
+    "input": "3\n-1\n2\n3.5",
+    "expected": "Сума невід'ємних чисел: 5.5",
+    "status": "passed"
+  },
+  {
+    "id": "S284",
+    "input": "1\n-3",
+    "expected": "Сума невід'ємних чисел: 0",
+    "status": "passed"
+  },
+  {
+    "id": "S284",
+    "input": "1\n0",
+    "expected": "Сума невід'ємних чисел: 0.0",
+    "status": "passed"
+  },
+  {
+    "id": "S285",
+    "input": "5",
+    "expected": "Сума: 12",
+    "status": "passed"
+  },
+  {
+    "id": "S285",
+    "input": "1",
+    "expected": "Сума: 1",
+    "status": "passed"
+  },
+  {
+    "id": "S285",
+    "input": "3",
+    "expected": "Сума: 3",
+    "status": "passed"
+  },
+  {
+    "id": "S286",
+    "input": "8\n8",
+    "expected": "Вгадано!",
+    "status": "passed"
+  },
+  {
+    "id": "S286",
+    "input": "8\n1\n2\n8",
+    "expected": "Вгадано!",
+    "status": "passed"
+  },
+  {
+    "id": "S286",
+    "input": "8\n1\n2\n3\n4\n5",
+    "expected": "Спроби вичерпано, число: 8",
+    "status": "passed"
+  },
+  {
+    "id": "S287",
+    "input": "10\n4\n6",
+    "expected": "Підсумкова сума: 10.0",
+    "status": "passed"
+  },
+  {
+    "id": "S287",
+    "input": "10\n12",
+    "expected": "Підсумкова сума: 12.0",
+    "status": "passed"
+  },
+  {
+    "id": "S287",
+    "input": "5\n2.5\n3",
+    "expected": "Підсумкова сума: 5.5",
+    "status": "passed"
+  },
+  {
+    "id": "S288",
+    "input": "10",
+    "expected": "Перший паліндром: 11",
+    "status": "passed"
+  },
+  {
+    "id": "S288",
+    "input": "11",
+    "expected": "Перший паліндром: 22",
+    "status": "passed"
+  },
+  {
+    "id": "S288",
+    "input": "99",
+    "expected": "Перший паліндром: 101",
+    "status": "passed"
+  },
+  {
+    "id": "S289",
+    "input": "python123",
+    "expected": "Доступ дозволено",
+    "status": "passed"
+  },
+  {
+    "id": "S289",
+    "input": "abc\npython123",
+    "expected": "Доступ дозволено",
+    "status": "passed"
+  },
+  {
+    "id": "S289",
+    "input": "a\nb\nc",
+    "expected": "Доступ заблоковано",
+    "status": "passed"
+  },
+  {
+    "id": "S290",
+    "input": "0\nabc\n5",
+    "expected": "Некоректне введення, спробуйте ще раз\nНекоректне введення, спробуйте ще раз\nПрийнято число: 5",
+    "status": "passed"
+  },
+  {
+    "id": "S290",
+    "input": "1",
+    "expected": "Прийнято число: 1",
+    "status": "passed"
+  },
+  {
+    "id": "S290",
+    "input": "²\n42",
+    "expected": "Некоректне введення, спробуйте ще раз\nПрийнято число: 42",
+    "status": "passed"
+  },
+  {
+    "id": "S291",
+    "input": "10",
+    "expected": "2\n3\n5\n7",
+    "status": "passed"
+  },
+  {
+    "id": "S291",
+    "input": "2",
+    "expected": "2",
+    "status": "passed"
+  },
+  {
+    "id": "S291",
+    "input": "4",
+    "expected": "2\n3",
+    "status": "passed"
+  },
+  {
+    "id": "S293",
+    "input": "5",
+    "expected": "Перше число Фібоначчі понад межу: 8",
+    "status": "passed"
+  },
+  {
+    "id": "S293",
+    "input": "0",
+    "expected": "Перше число Фібоначчі понад межу: 1",
+    "status": "passed"
+  },
+  {
+    "id": "S293",
+    "input": "7",
+    "expected": "Перше число Фібоначчі понад межу: 8",
+    "status": "passed"
+  },
+  {
+    "id": "S294",
+    "input": "0.25",
+    "expected": "Сума ряду: 0.75",
+    "status": "passed"
+  },
+  {
+    "id": "S294",
+    "input": "0.6",
+    "expected": "Сума ряду: 0",
+    "status": "passed"
+  },
+  {
+    "id": "S294",
+    "input": "0.125",
+    "expected": "Сума ряду: 0.875",
+    "status": "passed"
+  },
+  {
+    "id": "S295",
+    "input": "привіт\nВИХІД",
+    "expected": "Привіт!\nРоботу завершено",
+    "status": "passed"
+  },
+  {
+    "id": "S295",
+    "input": "дата\nінше\nвихід",
+    "expected": "Сьогодні чудовий день для програмування\nНевідома команда\nРоботу завершено",
+    "status": "passed"
+  },
+  {
+    "id": "S295",
+    "input": "вихід",
+    "expected": "Роботу завершено",
+    "status": "passed"
+  },
+  {
+    "id": "S296",
+    "input": "Хліб\nМолоко\nСТОП",
+    "expected": "Додано: хліб\nДодано: молоко\nУсього товарів у списку: 2",
+    "status": "passed"
+  },
+  {
+    "id": "S296",
+    "input": "стоп",
+    "expected": "Усього товарів у списку: 0",
+    "status": "passed"
+  },
+  {
+    "id": "S296",
+    "input": "Яблуко\nстоп",
+    "expected": "Додано: яблуко\nУсього товарів у списку: 1",
+    "status": "passed"
+  },
+  {
+    "id": "S297",
+    "input": "3\n0\n-1",
+    "expected": "Перше від'ємне число: -1.0",
+    "status": "passed"
+  },
+  {
+    "id": "S297",
+    "input": "1\n1",
+    "expected": "Від'ємних чисел немає",
+    "status": "passed"
+  },
+  {
+    "id": "S297",
+    "input": "1\n-0.5",
+    "expected": "Перше від'ємне число: -0.5",
+    "status": "passed"
+  },
+  {
+    "id": "S298",
+    "input": "3\nА\n\nБ",
+    "expected": "Непорожніх рядків: 2",
+    "status": "passed"
+  },
+  {
+    "id": "S298",
+    "input": "2\n \n ",
+    "expected": "Непорожніх рядків: 0",
+    "status": "passed"
+  },
+  {
+    "id": "S298",
+    "input": "1\nтекст",
+    "expected": "Непорожніх рядків: 1",
+    "status": "passed"
+  },
+  {
+    "id": "S300",
+    "input": "4\n6",
+    "expected": "Найменше спільне кратне: 12",
+    "status": "passed"
+  },
+  {
+    "id": "S300",
+    "input": "1\n9",
+    "expected": "Найменше спільне кратне: 9",
+    "status": "passed"
+  },
+  {
+    "id": "S300",
+    "input": "5\n5",
+    "expected": "Найменше спільне кратне: 5",
+    "status": "passed"
+  },
+  {
+    "id": "S292",
+    "input": "3\n1\n0",
+    "expected": "Шафка: 2",
+    "status": "passed"
+  },
+  {
+    "id": "S292",
+    "input": "2\n1\n1",
+    "expected": "Шафок немає",
+    "status": "passed"
+  },
+  {
+    "id": "S292",
+    "input": "1\n0",
+    "expected": "Шафка: 1",
+    "status": "passed"
+  }
+]

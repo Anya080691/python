@@ -1,0 +1,347 @@
+[
+  {
+    "id": "V42-001",
+    "input": "Київ-Ірпінь\n",
+    "output": "Київ Ірпінь",
+    "status": "passed"
+  },
+  {
+    "id": "V42-001",
+    "input": "а-б-в\n",
+    "output": "а б в",
+    "status": "passed"
+  },
+  {
+    "id": "V42-001",
+    "input": "текст\n",
+    "output": "текст",
+    "status": "passed"
+  },
+  {
+    "id": "V42-002",
+    "input": "  ПРИВІТ   Світ \n",
+    "output": "2\nпривіт|світ",
+    "status": "passed"
+  },
+  {
+    "id": "V42-002",
+    "input": "ОДНЕ\n",
+    "output": "1\nодне",
+    "status": "passed"
+  },
+  {
+    "id": "V42-002",
+    "input": "   \n",
+    "output": "0\n",
+    "status": "passed"
+  },
+  {
+    "id": "V42-003",
+    "input": " A-1, , B-2 \n",
+    "output": "a_1|b_2",
+    "status": "passed"
+  },
+  {
+    "id": "V42-003",
+    "input": ",,,\n",
+    "output": "",
+    "status": "passed"
+  },
+  {
+    "id": "V42-003",
+    "input": " X , y-Z\n",
+    "output": "x|y_z",
+    "status": "passed"
+  },
+  {
+    "id": "V42-004",
+    "input": "7\n",
+    "output": "14",
+    "status": "passed"
+  },
+  {
+    "id": "V42-004",
+    "input": "3.5\n",
+    "output": "Помилка",
+    "status": "passed"
+  },
+  {
+    "id": "V42-004",
+    "input": "-2\n",
+    "output": "-4",
+    "status": "passed"
+  },
+  {
+    "id": "V42-005",
+    "input": "7\n2\n",
+    "output": "3.50",
+    "status": "passed"
+  },
+  {
+    "id": "V42-005",
+    "input": "7\n0\n",
+    "output": "Ділення на нуль",
+    "status": "passed"
+  },
+  {
+    "id": "V42-005",
+    "input": "abc\n2\n",
+    "output": "Некоректне число",
+    "status": "passed"
+  },
+  {
+    "id": "V42-006",
+    "input": "5 x -2 3.5 10\n",
+    "output": "13 2",
+    "status": "passed"
+  },
+  {
+    "id": "V42-006",
+    "input": "x y\n",
+    "output": "0 2",
+    "status": "passed"
+  },
+  {
+    "id": "V42-006",
+    "input": "\n",
+    "output": "0 0",
+    "status": "passed"
+  },
+  {
+    "id": "V42-007",
+    "input": "-8 -2 -5\n",
+    "output": "-2",
+    "status": "passed"
+  },
+  {
+    "id": "V42-007",
+    "input": "7\n",
+    "output": "7",
+    "status": "passed"
+  },
+  {
+    "id": "V42-007",
+    "input": "2 9 9 1\n",
+    "output": "9",
+    "status": "passed"
+  },
+  {
+    "id": "V42-008",
+    "input": "3 -4 9 1\n",
+    "output": "-4 9",
+    "status": "passed"
+  },
+  {
+    "id": "V42-008",
+    "input": "-8 -3\n",
+    "output": "-8 -3",
+    "status": "passed"
+  },
+  {
+    "id": "V42-008",
+    "input": "5\n",
+    "output": "5 5",
+    "status": "passed"
+  },
+  {
+    "id": "V42-009",
+    "input": "-5 -2 -2\n",
+    "output": "-2 1",
+    "status": "passed"
+  },
+  {
+    "id": "V42-009",
+    "input": "9 9 1\n",
+    "output": "9 0",
+    "status": "passed"
+  },
+  {
+    "id": "V42-009",
+    "input": "\n",
+    "output": "Немає даних",
+    "status": "passed"
+  },
+  {
+    "id": "V42-010",
+    "input": "12\n3\n",
+    "output": "36",
+    "status": "passed"
+  },
+  {
+    "id": "V42-010",
+    "input": "8\n0\n",
+    "output": "0",
+    "status": "passed"
+  },
+  {
+    "id": "V42-010",
+    "input": "1\n7\n",
+    "output": "7",
+    "status": "passed"
+  },
+  {
+    "id": "V42-011",
+    "input": "10\n2\n3\n4\n",
+    "output": "32",
+    "status": "passed"
+  },
+  {
+    "id": "V42-011",
+    "input": "0\n2\n5\n1\n",
+    "output": "5",
+    "status": "passed"
+  },
+  {
+    "id": "V42-011",
+    "input": "7\n1\n4\n0\n",
+    "output": "7",
+    "status": "passed"
+  },
+  {
+    "id": "V42-012",
+    "input": "499\n",
+    "output": "499.00",
+    "status": "passed"
+  },
+  {
+    "id": "V42-012",
+    "input": "500\n",
+    "output": "450.00",
+    "status": "passed"
+  },
+  {
+    "id": "V42-012",
+    "input": "800\n",
+    "output": "720.00",
+    "status": "passed"
+  },
+  {
+    "id": "V42-013",
+    "input": "12\n1\n",
+    "output": "Так",
+    "status": "passed"
+  },
+  {
+    "id": "V42-013",
+    "input": "17\n1\n",
+    "output": "Так",
+    "status": "passed"
+  },
+  {
+    "id": "V42-013",
+    "input": "18\n1\n",
+    "output": "Ні",
+    "status": "passed"
+  },
+  {
+    "id": "V42-013",
+    "input": "14\n0\n",
+    "output": "Ні",
+    "status": "passed"
+  },
+  {
+    "id": "V42-014",
+    "input": "12\n0\n",
+    "output": "Звичайний",
+    "status": "passed"
+  },
+  {
+    "id": "V42-014",
+    "input": "65\n0\n",
+    "output": "Пільга",
+    "status": "passed"
+  },
+  {
+    "id": "V42-014",
+    "input": "21\n1\n",
+    "output": "Пільга",
+    "status": "passed"
+  },
+  {
+    "id": "V42-014",
+    "input": "11\n0\n",
+    "output": "Пільга",
+    "status": "passed"
+  },
+  {
+    "id": "V42-015",
+    "input": "500\n0\n0\n",
+    "output": "Безкоштовно",
+    "status": "passed"
+  },
+  {
+    "id": "V42-015",
+    "input": "499\n1\n0\n",
+    "output": "Безкоштовно",
+    "status": "passed"
+  },
+  {
+    "id": "V42-015",
+    "input": "700\n1\n1\n",
+    "output": "Платно",
+    "status": "passed"
+  },
+  {
+    "id": "V42-015",
+    "input": "499\n0\n0\n",
+    "output": "Платно",
+    "status": "passed"
+  },
+  {
+    "id": "V42-016",
+    "input": "",
+    "output": "OK",
+    "status": "passed"
+  },
+  {
+    "id": "V42-017",
+    "input": "99\n",
+    "output": "Збіг",
+    "status": "passed"
+  },
+  {
+    "id": "V42-017",
+    "input": "100\n",
+    "output": "Помилка",
+    "status": "passed"
+  },
+  {
+    "id": "V42-017",
+    "input": "101\n",
+    "output": "Збіг",
+    "status": "passed"
+  },
+  {
+    "id": "V42-018",
+    "input": "0 1 2 5 6\n",
+    "output": "1",
+    "status": "passed"
+  },
+  {
+    "id": "V42-018",
+    "input": "2 3 5\n",
+    "output": "OK",
+    "status": "passed"
+  },
+  {
+    "id": "V42-018",
+    "input": "\n",
+    "output": "OK",
+    "status": "passed"
+  },
+  {
+    "id": "V42-019",
+    "status": "passed",
+    "mode": "mock tkinter callbacks, not native GUI"
+  },
+  {
+    "id": "V42-020",
+    "status": "passed",
+    "mode": "mock tkinter callbacks, not native GUI"
+  },
+  {
+    "id": "V42-021",
+    "status": "passed",
+    "mode": "mock tkinter callbacks, not native GUI"
+  }
+]
