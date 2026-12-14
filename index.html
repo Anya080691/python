@@ -12,6 +12,14 @@
 <script defer src="./coords-sim.js"></script>
 <script defer src="./device-buttons.js"></script>
 <script defer src="./pin-sim.js"></script>
+<script defer src="./diagrams.js"></script>
+<script defer src="./task-models.js"></script>
+<script defer src="./tk-models.js"></script>
+<script defer src="./tk-projects.js"></script>
+<script defer src="./collections-sim.js"></script>
+<script defer src="./fill-models.js"></script>
+<script defer src="./learning-audit-models.js"></script>
+<script defer src="./bank-route.js"></script>
 <script defer src="./app.js"></script>
 </head>
 <body>
@@ -25,10 +33,11 @@
 <noscript>Щоб відкривати уроки та задачі, дозволь JavaScript у браузері.</noscript>
 <template id="editor-template">
 <section class="editor-box"><h2>Редактор Python</h2>
-<p>Набирай свій код. Пояснення для себе можна писати після знака <code>#</code>.</p>
+<p>Напиши команди в полі «Код» і натисни «Виконати код».</p>
 <div class="offline-row"><button type="button" class="secondary" data-prepare>Підготувати Python офлайн</button><p data-offline role="status"></p></div>
-<div class="editor-grid"><label>Код<textarea data-source rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label><details data-input-panel><summary>Вхідні дані для <code>input()</code></summary><p class="muted">Додавай по одному значенню на рядок.</p><label>Вхідні дані<textarea data-stdin rows="5" spellcheck="false" autocapitalize="off"></textarea></label></details></div>
-<div class="row"><button type="button" data-run>Виконати код</button><button type="button" data-stop class="secondary" hidden>Зупинити</button><button type="button" data-save class="secondary">Зберегти .py</button></div>
-<pre class="output" data-output role="status">Тут буде результат.</pre><img class="scheme" data-plot alt="Графік із програми Python" hidden>
+<div class="editor-grid"><label>Код<textarea data-source rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label><details data-input-panel><summary>Дані для програми</summary><p class="muted">Заповнюй лише тоді, коли в коді є <code>input()</code>. Пиши по одному значенню на рядок.</p><label>Значення для <code>input()</code><textarea data-stdin rows="5" spellcheck="false" autocapitalize="off"></textarea></label></details></div>
+<div class="row"><button type="button" data-run>Виконати код</button><button type="button" class="secondary" data-check-tests hidden>Перевірити розв’язання</button><button type="button" data-stop class="secondary" hidden>Зупинити</button><button type="button" data-save class="secondary">Зберегти .py</button></div>
+<h3 class="output-title">Результат</h3><pre class="output" data-output role="status">Тут буде результат.</pre><img class="scheme" data-plot alt="Графік із програми Python" hidden>
+<section class="bank-feedback" data-check-report hidden aria-label="Результат самоперевірки"><h3>Результат самоперевірки</h3><p data-check-status role="status"></p><ol class="check-list" data-check-list></ol></section>
 </section></template>
 </body></html>

@@ -90,5 +90,5 @@
     return n===4?'Чотири кроки з поворотами 90° утворили квадрат.':'Виконано кроків: '+n+'. Для повного квадрата потрібно чотири.';
   });
   const model={ 'clean-linear-scale':scale,'clean-linear-canvas':mosaic,'clean-linear-sensor':science,d20:robot,d19:light,d17:turtle };
-  window.PL_EXTRA_SIMS={mount(root,id){if(!model[id])return false;model[id](root);return true;}};
+  window.PL_EXTRA_SIMS={lessonIds:Object.keys(model),mount(root,id){if(!model[id])return false;model[id](root);return true;}};
 })();

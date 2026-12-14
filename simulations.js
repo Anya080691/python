@@ -236,6 +236,6 @@
     specs.forEach(s=>build(target,s));
     return specs.length;
   }
-  window.PL_SIMS={mount};
+  window.PL_SIMS={mount,lessonIds:d=>[...Object.keys(B),...(d?.thematicLabs||[]).filter(x=>labAlgos[x.id]).map(x=>x.lesson)]};
 })();
 

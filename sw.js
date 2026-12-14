@@ -1,8 +1,8 @@
 'use strict';
 const base=new URL(self.registration.scope), root=base.href;
-const prefix='python-lab:'+root+':', shellName=prefix+'clean-shell:v2', pyName=prefix+'python:0.27.7';
+const prefix='python-lab:'+root+':', shellName=prefix+'clean-shell:v18', pyName=prefix+'python:0.27.7';
 const main=new URL('index.html',root).href;
-const shell=['index.html','styles.css','course-data.js','simulations.js','extra-sims.js','coords-sim.js','device-buttons.js','pin-sim.js','app.js','python-worker.js'].map(x=>new URL(x,root).href);
+const shell=['index.html','styles.css','course-data.js','bank-route.js','simulations.js','extra-sims.js','coords-sim.js','device-buttons.js','pin-sim.js','diagrams.js','task-models.js','app.js','python-worker.js','tk-models.js','tk-projects.js','collections-sim.js','fill-models.js','learning-audit-models.js','examples/tk-temperatures.py','examples/tk-equations.py','examples/tk-toplevel.py','examples/tk-bmi.py','examples/tk-website.py','examples/tk-pizza.py','examples/tk-button.py','examples/tk-entry.py','examples/tk-game.py','examples/tk-grid.py','examples/tk-label.py','examples/tk-project.py','examples/tk-state.py','examples/tk-window.py'].map(x=>new URL(x,root).href);
 const cdn='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 const files=['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'].map(name=>cdn+name);
 const marker=new URL('__verified_python__',root).href;

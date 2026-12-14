@@ -12,12 +12,10 @@
 .lesson { gap:10px; max-width:790px; margin-inline:auto; }
 .lesson > .hero,.lesson > .card {
   background:transparent; border:0; border-radius:0;
-  padding:5px 0 10px; margin:0;
+  padding:0; margin:0;
 }
-.lesson > .hero { padding-top:6px; }
 .lesson > .hero h1 { margin:4px 0 8px; }
 .lesson > .hero p { margin-top:4px; margin-bottom:5px; }
-.lesson > .card + .card { border-top:1px solid var(--line); }
 .lesson > .card h2 { margin:2px 0 8px; }
 .lesson > .card p { margin:5px 0 8px; }
 .lesson > .card figure { margin:6px 0; }
@@ -37,3 +35,62 @@
 .pin-dots{text-align:center;letter-spacing:.12em;background:#edf4ee;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:8px;font:700 1.25rem var(--mono)}
 .pin-keys {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pin-keys button {min-width:0;min-height:44px;padding:4px}
+
+.mission+.mission{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mission h3{margin-bottom:6px}.editor-grid:not(:has([data-input-panel][open])){grid-template-columns:minmax(0,1fr)}.output-title{margin:12px 0 0}
+.diagram-demo svg{display:block;width:min(100%,410px);height:auto;margin:12px auto}.diagram-demo svg text{font:600 15px system-ui;fill:#17352f}.diagram-demo input{max-width:240px}.diagram-node :is(rect,polygon){fill:#f1f6f1;stroke:#46695c;stroke-width:2}.diagram-node.current :is(rect,polygon){fill:#ffebad;stroke:#88460d;stroke-width:3}.diagram-demo [data-diagram-step]{min-height:2em;font-weight:700}
+.model-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin:12px 0}.task-model{overflow-wrap:anywhere}.task-model [data-model-output]{max-height:15rem;overflow:auto}.task-model .row{margin-bottom:10px}.task-model li{margin-bottom:4px}.diagnostic-check{margin:14px 0}
+.model-picture{max-width:400px;margin:6px auto}.model-picture svg{display:block;width:100%;height:auto}.model-picture p{font-weight:700}
+
+/* Reading layout: prose flows as one column, controls retain their outlines. */
+:root{--bg:#fcfdf8}
+main{width:min(100% - 36px,760px)}
+.hero,.card,.editor-box,.task-card{background:transparent;border:0;border-radius:0;padding:0;margin:0 0 22px}
+.hero,.lesson>.hero{border-inline-start:4px solid #6f9e84;padding-inline-start:14px;margin-bottom:18px}
+.lesson{display:block}
+.lesson>.card,.lesson>[data-sim],.lesson>[data-extra-sim],.lesson>[data-task-model]{margin:0 0 22px}
+.lesson h2,.reading-section>h2,.task-intro h2{color:#205d46}
+.reading-section>h2,.task-intro h2{padding-inline-start:10px;border-inline-start:3px solid #9cbaaa}
+.reading-section h3{margin-bottom:6px}
+.toc{gap:0}
+.toc details,.task-card details{border:0;border-radius:0;padding:10px 0;border-block-end:1px solid #dce6dd}
+.toc details details{margin:0 0 0 12px}
+.task-card{padding-block-end:14px;border-block-end:1px solid #dce6dd}
+.quiet-disclosure{padding-block:4px}
+.editor-box{border-block-start:1px solid #cddbd2;padding-block-start:14px}
+.editor-box pre,pre{border:0;border-inline-start:3px solid #9cbaaa;border-radius:0;background:#f0f5f0}
+.editor-box textarea{min-height:7rem}
+.feedback:empty{display:none}
+.feedback{padding-inline-start:10px;border-inline-start:3px solid #9cbaaa;margin:4px 0}
+.feedback.wrong{border-color:#bb8069}
+.task-model,.diagram-demo,.lesson .pl-sim{border:0;border-radius:0;background:transparent;border-inline-start:3px solid #9cbaaa;padding:0 0 0 12px;box-shadow:none}
+body main #taskEditor{margin-top:18px}
+.task-intro ol{margin-block:7px 12px}
+@media (max-width:560px){main{width:calc(100% - 26px)}.hero,.lesson>.hero{padding-inline-start:10px}.card,.editor-box,.task-card,.lesson>.card{margin-bottom:18px}.lesson .pl-sim{margin:12px 0}.task-model,.diagram-demo,.lesson .pl-sim{padding-inline-start:8px}}
+.lesson-links{justify-content:flex-start;gap:14px;margin:4px 0 12px}
+.lesson-links a:is(.action,.secondary){flex:0 0 auto;min-height:44px;padding:4px 0;border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+.lesson-links a:hover{color:var(--text)}
+.grades-model form>label{display:block;margin:0 0 10px;max-width:32rem}
+.grades-model form>.grades-toggle{display:flex;align-items:center;gap:10px;min-height:44px}
+.grades-toggle input[type=checkbox]{display:inline-block;flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--green)}
+.grades-model form .row,.grades-model [data-grades-results]{margin:12px 0}
+.grades-model [data-grades-error]{color:var(--danger);font-weight:700}
+.grades-model dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:4px;margin:6px 0}
+.grades-model dd{margin:0}
+.grades-model input[aria-invalid=true]{border-color:var(--danger)}
+.tk-model{border-inline-start:3px solid #9cbaaa;padding-inline-start:12px}
+.tk-model input,.tk-model select{max-width:25rem;margin-bottom:9px}
+.tk-model .row{margin:10px 0}
+.tk-model .tk-output{font-size:1.1rem;font-weight:750;margin:12px 0 4px}
+
+.tk-output{white-space:pre-line}
+.code-guide dt{margin-top:10px;font-weight:700;color:#205d46}
+.code-guide dd{margin:2px 0 8px 12px;padding-inline-start:8px;border-inline-start:2px solid #c5d9cc}
+.tk-help-window{padding-inline-start:12px;border-inline-start:3px solid #9cbaaa;margin-top:12px}
+.collect-cells{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.collect-cells span{padding:4px 8px;min-width:34px;text-align:center;background:#edf3ed;border-radius:4px}
+.collect-cells small,.collect-cells b{display:block}
+.collect-cells [data-selected=true]{background:#cfe6d7}
+.collect-cells [data-current=true]{outline:2px solid #226046}
+.collect-sim [role=status]{margin-block:10px}
+
+.bank-route{margin-block:8px 24px;padding-inline-start:30px}.bank-route li{margin-block:0 12px;padding-inline-start:4px}.bank-route a{font-weight:700}.bank-route li p{margin:2px 0 0}.bank-tools{margin-block:8px 16px}.route-strip,.bank-feedback{border-inline-start:3px solid #a7c2b3;padding-inline-start:12px;margin-block:14px 20px}.bank-feedback h2,.bank-feedback h3{margin-block:6px}.bank-feedback details,.check-list details{padding-block:5px}.bank-subtitle{margin-top:14px}.check-list{padding-inline-start:24px}.check-list p{margin-block:5px}.check-list pre{margin-block:5px}
