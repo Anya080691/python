@@ -94,3 +94,12 @@ body main #taskEditor{margin-top:18px}
 .collect-sim [role=status]{margin-block:10px}
 
 .bank-route{margin-block:8px 24px;padding-inline-start:30px}.bank-route li{margin-block:0 12px;padding-inline-start:4px}.bank-route a{font-weight:700}.bank-route li p{margin:2px 0 0}.bank-tools{margin-block:8px 16px}.route-strip,.bank-feedback{border-inline-start:3px solid #a7c2b3;padding-inline-start:12px;margin-block:14px 20px}.bank-feedback h2,.bank-feedback h3{margin-block:6px}.bank-feedback details,.check-list details{padding-block:5px}.bank-subtitle{margin-top:14px}.check-list{padding-inline-start:24px}.check-list p{margin-block:5px}.check-list pre{margin-block:5px}
+
+/* The cylinder is shown in the flow of the lesson, without a second card. */
+.lesson .pl-sim.pl-sim-live{background:transparent;border-block:0;border-inline-end:0;border-radius:0}
+.pl-sim .s-cylinder{display:block;width:min(100%,360px);height:auto;margin:4px auto}
+
+.pl-sim .s-kettle{display:block;width:min(100%,340px);height:auto;margin:4px auto}
+
+/* Integrated worked examples, 2026-12-16 */
+.integrated-exercise{padding:1rem 0;border-top:1px solid #b7c8cb;overflow-wrap:anywhere}.integrated-exercise:first-of-type{border-top:0}.integrated-example{margin:1rem 0}.integrated-example p{margin:.3rem 0}.integrated-lab label{display:block;margin:.7rem 0}.integrated-lab input{max-width:100%;width:100%;box-sizing:border-box}.integrated-lab .trace-output{white-space:pre-wrap;overflow-wrap:anywhere}.integrated-lab button{margin:.25rem}.integrated-lab table{width:100%;border-collapse:collapse}.integrated-lab td,.integrated-lab th{padding:.4rem;border-bottom:1px solid #c0cdd1;text-align:left}.integrated-lab .active-trace{font-weight:700;background:#dbeff0;color:#133b45}.integrated-lab .trace-wrap{overflow:auto;max-height:20rem}.integrated-lab .trace-progress{font-variant-numeric:tabular-nums}

@@ -1,0 +1,70 @@
+{
+  "old_tasks": 2447,
+  "new_tasks": 138,
+  "total_tasks": 2585,
+  "lessons": 198,
+  "updated_lessons": 56,
+  "verified_new_tests": 268,
+  "new_tasks_with_tests": 110,
+  "desktop": 26,
+  "sources": {
+    "Практикум Python / C++ (2019)": 44,
+    "Олімпіади з програмування (2020)": 12,
+    "Абетка програмування на Python (2023)": 14,
+    "50 useful Python scripts (2022)": 50,
+    "All Cheat Sheets Collection": 18
+  },
+  "deduplicated": [
+    {
+      "id": "OLY-E0933",
+      "kept": "PL-PRACT-004",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E0271",
+      "kept": "PL-PRACT-013",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E1603",
+      "kept": "PL-PRACT-017",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E7830",
+      "kept": "PL-PRACT-025",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E7831",
+      "kept": "PL-PRACT-029",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E7832",
+      "kept": "PL-PRACT-028",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E7833",
+      "kept": "PL-PRACT-034",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E7842",
+      "kept": "PL-PRACT-030",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E7848",
+      "kept": "PL-PRACT-032",
+      "reason": "Один прототип і той самий алгоритм"
+    },
+    {
+      "id": "OLY-E6279",
+      "kept": "PL-PRACT-011",
+      "reason": "Один прототип і той самий алгоритм"
+    }
+  ],
+  "failed_tests": []
+}

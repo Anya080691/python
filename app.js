@@ -18,17 +18,19 @@ const glyph=(check,id)=>check[id]?' <span class="done" aria-label="Опраць�
 function contents(s,expanded=false){return `<details ${expanded?'open':''}><summary>${esc(s.title)} <small>(${(s.lessons||[]).filter(id=>lessonMap.has(id)).length})</small></summary><ol>${(s.lessons||[]).filter(id=>lessonMap.has(id)).map(id=>`<li><a href="${frag('lesson',id)}">${esc(lessonMap.get(id).title)}</a>${glyph(done,id)}</li>`).join('')}</ol></details>`}
 function textbook(){
  const n=route.filter(id=>done[id]).length, next=route.find(id=>!done[id])||route[0];
- main.innerHTML=`<section class="hero"><p class="eyebrow">Від перших команд до власних програм</p><h1>Інтерактивний підручник Python</h1><p class="lead">Читай пояснення, простежуй алгоритм, виконуй код і перевіряй себе. Рухайся послідовно або повертайся до будь-якої теми.</p><div class="row">${next?`<a class="action" href="${frag('lesson',next)}">${n&&n===route.length?'Повторити уроки':n?'Продовжити навчання':'Почати навчання'} →</a>`:''}<a class="secondary" href="#simulators">Симулятори в підручнику</a><span class="stat">${n} із ${route.length} уроків опрацьовано</span></div></section><section class="card"><h2>Зміст підручника</h2><div class="toc">${sections.map((s,i)=>contents(s,i===0)).join('')}${supplements.length?`<details><summary>Додаткові матеріали</summary>${supplements.map(s=>contents(s)).join('')}</details>`:''}</div></section><div id="textbookEditor"></div>`;
+ main.innerHTML=`<section class="hero"><p class="eyebrow">Від перших команд до власних програм</p><h1>Інтерактивний підручник Python</h1><p class="lead">Читай пояснення, простежуй алгоритм, виконуй код і перевіряй себе. Рухайся послідовно або повертайся до будь-якої теми.</p><div class="row">${next?`<a class="action" href="${frag('lesson',next)}">${n&&n===route.length?'Повторити уроки':n?'Продовжити навчання':'Почати навчання'} →</a>`:''}<a class="secondary" href="#simulators">Симулятори в підручнику</a><a class="secondary" href="./python-reference.html">Довідник Python</a><span class="stat">${n} із ${route.length} уроків опрацьовано</span></div></section><section class="card"><h2>Зміст підручника</h2><div class="toc">${sections.map((s,i)=>contents(s,i===0)).join('')}${supplements.length?`<details><summary>Додаткові матеріали</summary>${supplements.map(s=>contents(s)).join('')}</details>`:''}</div></section><div id="textbookEditor"></div>`;
  mountEditor(document.getElementById('textbookEditor'),'print("Привіт, Python!")');
 }
 function simulatorIndex(){
- const ids=new Set([...models.map(m=>m.lesson),...diagramIds,...(window.PL_SIMS?.lessonIds?.(D)||[]),...(window.PL_EXTRA_SIMS?.lessonIds||[])]);
+ const ids=new Set([...models.map(m=>m.lesson),...diagramIds,...(window.PL_INTEGRATED_LABS?.ids||[]),...(window.PL_SIMS?.lessonIds?.(D)||[]),...(window.PL_EXTRA_SIMS?.lessonIds||[])]);
  const tiles=[...sections,...supplements].map(group=>{
   const rows=(group.lessons||[]).filter(id=>ids.has(id)&&lessonMap.has(id));
   return rows.length?textCard(group.title,'<ul>'+rows.map(id=>{
    const related=models.filter(m=>m.lesson===id&&!m.lessonOnly);
+   const integrated=window.PL_INTEGRATED_LABS?.models?.[id];
    const original=diagramIds.includes(id)||(window.PL_SIMS?.lessonIds?.(D)||[]).includes(id)||(window.PL_EXTRA_SIMS?.lessonIds||[]).includes(id);
-   return (original||!related.length?`<li><a href="${frag('model',id)}">${esc(lessonMap.get(id).title)}</a></li>`:'')+
+   return (original||(!related.length&&!integrated)?`<li><a href="${frag('model',id)}">${esc(lessonMap.get(id).title)}</a></li>`:'')+
+    (integrated?`<li><a href="${frag('integrated-model',id)}">${esc(integrated.title)}</a></li>`:'')+
     related.map(m=>`<li><a href="${frag('practice',m.id)}">${esc(m.name)}</a></li>`).join('');
   }).join('')+'</ul>'):'';
  }).join('');
@@ -46,6 +48,10 @@ function figure(chart){
  const steps=Array.isArray(chart)?chart:chart.steps;return list(steps,'ol')||para(typeof chart==='string'?chart:chart.text);
 }
 const codeBlock=c=>`<pre><code>${esc(c)}</code></pre>`;
+function integratedCard(t){
+ const examples=(t.tests||[]).slice(0,2).map((test,i)=>`<div class="integrated-example"><b>Приклад ${i+1}</b><p>Вхідні дані</p>${codeBlock(test.input===''?'Без введення':test.input==='\n'?'Порожній рядок':test.input)}<p>Результат</p>${codeBlock(test.output)}</div>`).join('');
+ return `<article class="integrated-exercise"><h3>${esc(t.title)}</h3>${para(t.statement)}<p class="muted">${esc(t.sourceLabel)}</p>${t.scenarioExample?`<p><b>Сценарій:</b> ${esc(t.scenarioExample)}</p>`:''}${examples?`<details><summary>Контрольні приклади</summary>${examples}</details>`:''}<details><summary>Як розв’язати: пояснення і код</summary>${para(t.explanation)}${codeBlock(t.solution)}${t.desktopFile?`<p>Для Python на комп’ютері. <a href="./${esc(t.desktopFile)}" download>Завантажити .py</a></p>`:`<button class="secondary" type="button" data-integrated-run="${esc(t.id)}">Перенести код і дані в редактор ↓</button>`}</details><p><a href="${frag('task',t.id)}">Відкрити задачу та самоперевірку</a></p></article>`;
+}
 function lesson(id, jump, practiceId){
  const l=lessonMap.get(id);if(!l){missing('Не вдалося знайти урок.','#textbook');return;}
  const i=route.indexOf(id), b=l.beginner||{}, example=l.code||b.code||'', guided=l.guidedCase;
@@ -67,6 +73,7 @@ function lesson(id, jump, practiceId){
  const advanced=l.deepDive, method=l.method38, extra=l.remediation42;
  const practiceRoute=groups.flatMap(g=>g.guide).filter(key=>{const t=taskMap.get(key);return t&&(curated[key]?.lesson||BR.lessonOverrides?.[key]||BR.lessonByTopic?.[t.topic])===id&&!models.some(m=>m.id===key&&m.lesson===id);});
  const exerciseLinks=[...practiceRoute,...(l.proTasks||[]),...(extra?.ids||[])].filter((key,i,a)=>a.indexOf(key)===i&&taskMap.has(key));
+ const integrated=(l.integratedTasks||[]).map(key=>taskMap.get(key)).filter(Boolean);
  const extras=para(b.outcome)+para(b.experiment)+para(l.runEnvironment)+
  (advanced?para(advanced.concept)+para(advanced.walkthrough)+para(advanced.pitfall)+para(advanced.challenge):'')+
  (method?para(method.prereq)+para(method.check)+para(method.transfer):'')+
@@ -90,6 +97,8 @@ function lesson(id, jump, practiceId){
  ${textCard('Що варто перевірити',para(l.mistake||l.pitfall)+reason)}
  ${sourcePractice?`<section class="card quiet-disclosure"><details><summary>Більше вправ</summary>${sourcePractice}</details></section>`:''}
  ${extras?`<section class="card quiet-disclosure"><details><summary>Додаткові пояснення й практикум</summary>${extras}</details></section>`:''}
+ <div data-integrated-lab></div>
+ ${integrated.length?textCard('Розв’язані задачі до цього уроку',integrated.map(integratedCard).join('')):''}
  ${exerciseLinks.length?textCard('До банку задач','<ul>'+exerciseLinks.map(t=>`<li><a href="${frag('task',t)}">${esc(taskTitle(taskMap.get(t),modelByTask.get(t)))}</a></li>`).join('')+'</ul>'):''}
  ${localLessons.length?'<section class="card checks" id="selfCheck"></section>':''}
  ${practice?`<section class="card">${l.missions.length>1?`<h2>Практичні вправи</h2>${practice}`:`<h2>Практична вправа</h2>${practice}`}</section>`:''}
@@ -111,10 +120,13 @@ function lesson(id, jump, practiceId){
  if(diagnostic&&extra.options?.length)mountCheck(diagnostic,id+':diagnostic',[{question:id==='d18'?'Коли виконається show?':'Що покаже цей код?',options:extra.options,answer:extra.answer,feedback:extra.feedback}]);
  if(localLessons.length)mountCheck(main.querySelector('#selfCheck'),id,localLessons);
  if(jump)requestAnimationFrame(()=>{
-  const target=practiceId?[...main.querySelectorAll('[data-task-model]')].find(el=>el.dataset.taskModel===practiceId):main.querySelector(jump==='task-model'?'[data-task-model]':'[data-sim]:not([hidden]),[data-extra-sim]:not([hidden]),[data-task-model]');
+  const integrated=main.querySelector('[data-integrated-lab].integrated-lab');
+  const target=jump==='integrated-model'?integrated:practiceId?[...main.querySelectorAll('[data-task-model]')].find(el=>el.dataset.taskModel===practiceId):main.querySelector(jump==='task-model'?'[data-task-model]':'[data-sim]:not([hidden]),[data-extra-sim]:not([hidden]),[data-task-model]')||(jump==='model'?integrated:null);
   if(target){target.scrollIntoView({block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
  });
  const editRoot=main.querySelector('#lessonEditor');
+ window.PL_INTEGRATED_LABS?.mount(main.querySelector('[data-integrated-lab]'),id);
+ main.querySelectorAll('[data-integrated-run]').forEach(btn=>btn.onclick=()=>{const t=taskMap.get(btn.dataset.integratedRun);mountEditor(editRoot,t.solution,t.tests?.[0]?.input??'');editRoot.scrollIntoView({block:'start'});editRoot.querySelector('textarea')?.focus({preventScroll:true});});
  if(!needsDesktop&&(isPython||l.kind==='python'))mountEditor(editRoot,'');
  main.querySelector('[data-try-example]')?.addEventListener('click',()=>{mountEditor(editRoot,example,l.sampleInput??l.exampleInput??l.stdin??'');editRoot.scrollIntoView({block:'start'});editRoot.querySelector('textarea')?.focus({preventScroll:true});});
  main.querySelector('#markLesson').onclick=e=>{done[id]=true;save(progressKey,done);e.currentTarget.textContent='✓ Урок опрацьовано';};
@@ -197,14 +209,15 @@ function task(id){
  const how=c?.starter?`<p><strong>Початковий код</strong></p>${codeBlock(c.starter)}<button type="button" class="secondary" data-fill-starter>Перенести початковий код у редактор</button>`:'';
  const guidance=c?.steps?.length?list(c.steps,'ol'):'';
  const review=`<section class="reading-section bank-feedback"><h2>Самоперевірка</h2>${canCheck?'<p>Кнопка «Перевірити розв’язання» запускає твій код на наведених прикладах. Вона звіряє виведення, а не спосіб розв’язання.</p>':coding?`<p>${tests.length?'Виконай код на контрольних прикладах і порівняй результат. Автоматична перевірка для цієї задачі не ввімкнена.':'Виконай програму на власному прикладі. Якщо є введення, спочатку запиши очікуваний результат і добери ще один випадок на межі умови.'}</p>`:'<p>Звір свою відповідь або план із критеріями й зразком нижче.</p>'}${c?.manual?para(c.manual):!c&&t.criteria?para(t.criteria):''}</section>`;
- main.innerHTML=`<div class="lesson-nav"><a class="secondary" href="${bankLink(g?.id)}">← До теми в банку</a>${lesson?`<a class="secondary" href="${frag('lesson',lesson)}">До пояснення</a>`:''}</div><article class="card task-intro"><div class="task-meta">${[id,t.topic,normalizedLevel(t),c?.kind||(!coding?'Завдання на пояснення':''),anchor>=0?`Крок ${anchor+1} із ${g.guide.length}`:''].filter(Boolean).map(x=>`<span class="badge">${esc(x)}</span>`).join('')}</div><h1>${esc(taskTitle(t,m))}</h1>${condition}${formatLine}${how}${editorialHint?`<details><summary>Підказка</summary>${para(editorialHint)}</details>`:''}</article>
+ main.innerHTML=`<div class="lesson-nav"><a class="secondary" href="${bankLink(g?.id)}">← До теми в банку</a>${lesson?`<a class="secondary" href="${frag('lesson',lesson)}">До пояснення</a>`:''}</div><article class="card task-intro"><div class="task-meta">${[id,t.topic,normalizedLevel(t),c?.kind||(!coding?'Завдання на пояснення':''),anchor>=0?`Крок ${anchor+1} із ${g.guide.length}`:''].filter(Boolean).map(x=>`<span class="badge">${esc(x)}</span>`).join('')}</div><h1>${esc(taskTitle(t,m))}</h1>${condition}${t.sourceLabel?`<p class="muted">Джерело ідеї: ${esc(t.sourceLabel)}</p>`:''}${t.scenarioExample?para(t.scenarioExample):''}${t.desktopFile?`<p><b>Потрібен Python на комп’ютері.</b> <a href="./${esc(t.desktopFile)}" download>Завантажити .py</a></p>`:''}${formatLine}${how}${editorialHint?`<details><summary>Підказка</summary>${para(editorialHint)}</details>`:''}</article>
  ${m?'<details class="card"><summary>Спробувати в симуляторі</summary><div data-bank-model></div></details>':''}
- ${coding?'<div id="taskEditor"></div>':t.answerType==='plan'?'<details class="bank-feedback"><summary>Відкрити редактор Python, якщо він потрібен</summary><div id="taskEditor"></div></details>':''}
- ${examples}${review}${solution?`<section class="bank-feedback"><details><summary>${c?'Розбір і зразок коду':esc(t.answerTitle||'Зразок розв’язання')}</summary>${guidance}${coding?codeBlock(solution):para(solution)}${!c?para(t.explanation):''}</details></section>`:''}
+ ${coding?'<div id="taskEditor"></div>':t.answerType==='plan'&&!t.desktopFile?'<details class="bank-feedback"><summary>Відкрити редактор Python, якщо він потрібен</summary><div id="taskEditor"></div></details>':''}
+ ${examples}${review}${solution?`<section class="bank-feedback"><details><summary>${c?'Розбір і зразок коду':esc(t.answerTitle||'Зразок розв’язання')}</summary>${guidance}${coding||t.desktopFile?codeBlock(solution):para(solution)}${!c?para(t.explanation):''}${t.sourceLabel&&coding?'<button class="secondary" type="button" data-load-solution>Перенести зразок у редактор</button>':''}</details></section>`:''}
  ${back||next?`<nav class="lesson-nav" aria-label="Кроки в темі">${back?`<a class="secondary" href="${frag('task',back)}">← Попередня задача</a>`:''}${next?`<a class="action" href="${frag('task',next)}">Наступна задача →</a>`:''}</nav>`:''}`;
  if(m)window.PL_TASK_MODELS.mount(main.querySelector('[data-bank-model]'),id);
  const editor=main.querySelector('#taskEditor');
  if(editor)mountEditor(editor,'','',canCheck?{tests}:null);
+ main.querySelector('[data-load-solution]')?.addEventListener('click',()=>{mountEditor(editor,solution,tests[0]?.input??'',canCheck?{tests}:null);editor.scrollIntoView({block:'start'});});
  main.querySelector('[data-fill-starter]')?.addEventListener('click',()=>{const field=editor.querySelector('[data-source]');if(field.value&&field.value!==c.starter){const btn=main.querySelector('[data-fill-starter]');btn.textContent='Редактор уже містить код. Скопіюй потрібні рядки зі зразка.';return;}mountEditor(editor,c.starter);editor.scrollIntoView({block:'start'});field.focus({preventScroll:true});});
  main.querySelectorAll('[data-test-input]').forEach(btn=>btn.onclick=()=>{const field=editor.querySelector('[data-stdin]');field.value=tests[Number(btn.dataset.testInput)].input;editor.querySelector('[data-input-panel]').open=true;editor.scrollIntoView({block:'start'});field.focus({preventScroll:true});});
 }
@@ -217,7 +230,7 @@ function render(){
  for(const [target,on] of [['nav-text',!bankActive],['nav-bank',bankActive]]){const a=document.getElementById(target);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
  if(!D.lessons)missing('Дані курсу не завантажено. Перевір, чи всі файли розпаковано в одну папку.','#textbook');
  else if(page==='lesson')lesson(id);
- else if(page==='model'||page==='task-model')lesson(id,page);
+ else if(page==='model'||page==='task-model'||page==='integrated-model')lesson(id,page);
  else if(page==='simulators')simulatorIndex();
  else if(page==='practice'&&modelByTask.has(id))lesson(modelByTask.get(id).lesson,'task-model',id);
  else if(page==='task')task(id);

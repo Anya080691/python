@@ -180,7 +180,7 @@ function mount(root,id){
  if(id==='SIM-GRADES-01')return grades(root);
  const create=(tag,text,parent)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(parent)parent.append(el);return el};
  const section=create('section','',root);section.className='card task-model';create('h2',m.name,section);create('p',m.prompt,section);
- const form=create('form','',section);const fields=create('div','',form);fields.className='model-fields';
+ const form=create('form','',section);form.noValidate=true;const fields=create('div','',form);fields.className='model-fields';
  const inputs=m.fields.map(f=>{const label=create('label',f.name,fields), i=create(f.options?'select':'input','',label);
   if(f.options){for(const entry of f.options){const [key,label]=Array.isArray(entry)?entry:[entry,entry];create('option',label,i).value=key;}i.value=f.value;return i;}
   i.type=f.text?'text':'number';i.value=f.value;
@@ -189,11 +189,16 @@ function mount(root,id){
  m.presets.forEach((p,j)=>{const btn=create('button',p.join(' · ')||'Порожній рядок',bar);btn.type='button';btn.className='secondary';btn.title=`Приклад ${j+1}`;btn.onclick=()=>{inputs.forEach((i,k)=>i.value=p[k]);draw()}});
  const feedback=create('p','',section);feedback.setAttribute('role','status');
  const panel=create('div','',section);panel.hidden=true;const picture=create('div','',panel);picture.className='model-picture';create('h3','Хід виконання',panel);const trace=create('ol','',panel);create('h3','Що покаже програма',panel);const output=create('pre','',panel);output.dataset.modelOutput='';
- function draw(){if(!form.reportValidity())return;try{
+ function stale(message){panel.hidden=true;output.textContent='';picture.replaceChildren();trace.replaceChildren();feedback.textContent=message;}
+ form.addEventListener('input',()=>stale('Дані змінилися. Натисни «Перевірити в моделі».'));
+ function draw(){
+  const invalid=inputs.findIndex(el=>!el.validity.valid);
+  if(invalid>=0){const f=m.fields[invalid];stale(f.name+': введи '+(f.step===1?'ціле ':'')+'число від '+f.min+' до '+f.max+'.');inputs[invalid].focus();return;}
+  try{
   const r=m.run(inputs.map((i,j)=>(m.fields[j].text||m.fields[j].options)?i.value:Number(i.value)));
   picture.replaceChildren();if(r.sides)triangle(picture,r.sides);if(r.door)doorView(picture,r.door);if(r.temperatures)tempView(picture,r.temperatures,r.mean);trace.replaceChildren();r.trace.forEach(line=>create('li',line,trace));output.textContent=r.out;
   panel.hidden=false;feedback.textContent='Модель показала результат.';
- }catch(e){panel.hidden=true;feedback.textContent=e.message}}
+ }catch(e){stale(e.message)}}
  form.onsubmit=e=>{e.preventDefault();draw()};
  return true;
 }
